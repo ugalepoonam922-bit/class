@@ -21,6 +21,8 @@ const DEMO_ACCOUNTS_UI = [
   { username: "admin", password: "admin123", role: "Admin" },
   { username: "coordinator", password: "coord123", role: "Coordinator" },
   { username: "hod", password: "hod123", role: "HOD" },
+  { username: "principal", password: "principal123", role: "Principal" },
+  { username: "faculty", password: "faculty123", role: "Faculty" },
 ];
 
 export default function LoginPage() {
@@ -122,7 +124,7 @@ export default function LoginPage() {
               }`}
             >
               <UserPlus className="h-3.5 w-3.5" />
-              Sign up
+              Sign up / Create account
             </button>
           </div>
 

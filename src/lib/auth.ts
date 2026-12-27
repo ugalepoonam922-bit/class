@@ -11,6 +11,8 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
   { username: "admin", password: "admin123", role: "Admin" },
   { username: "coordinator", password: "coord123", role: "Coordinator" },
   { username: "hod", password: "hod123", role: "HOD" },
+  { username: "principal", password: "principal123", role: "Principal" },
+  { username: "faculty", password: "faculty123", role: "Faculty" },
 ];
 
 export const DEMO_USERNAME = "admin";
