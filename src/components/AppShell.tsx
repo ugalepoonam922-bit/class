@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useClassRescue } from "./ClassRescueContext";
 import { CollegeBadgeStrip } from "./CollegeStickers";
+import { Tilt3D } from "./Tilt3D";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -52,11 +53,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="mx-auto flex min-h-screen max-w-[1520px] flex-col gap-4 p-3 sm:p-5 lg:flex-row lg:gap-5 lg:p-6">
-      {/* Floating Rounded Sidebar */}
-      <aside className="flex w-full flex-col rounded-3xl border border-white/80 bg-white/92 shadow-xl shadow-indigo-950/8 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/92 lg:w-64 lg:shrink-0">
+      {/* Floating Rounded 3D Sidebar */}
+      <aside className="card-3d flex w-full flex-col rounded-3xl border border-white/80 bg-white/92 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/92 lg:w-64 lg:shrink-0">
         <div className="flex items-center justify-between px-5 py-5 lg:border-b lg:border-slate-100 dark:lg:border-slate-800">
           <Link href="/dashboard" className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#3da5f5] to-[#2563eb] text-white shadow-md shadow-sky-500/30">
+            <div className="icon-3d flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#3da5f5] to-[#2563eb] text-white">
               <GraduationCap className="h-5 w-5" />
             </div>
             <div>
@@ -120,19 +121,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        {/* Warm Coral Promo/Status Card (inspired by reference) */}
+        {/* Warm Coral 3D Tilting Highlight Card */}
         <div className="hidden px-4 pb-3 lg:block">
-          <div className="rounded-2xl bg-gradient-to-br from-[#ff884d] to-[#ff6b35] p-4 text-white shadow-md shadow-orange-500/25">
-            <p className="text-xs font-bold tracking-wide uppercase opacity-90">
-              Step by step
-            </p>
-            <p className="mt-1 text-sm font-bold leading-snug">
-              Clash-free rescue in seconds
-            </p>
-            <p className="mt-1 text-[11px] leading-relaxed text-white/90">
-              Report disruption → Review options → Apply &amp; notify students.
-            </p>
-          </div>
+          <Tilt3D maxTilt={10} className="rounded-2xl">
+            <div className="rounded-2xl bg-gradient-to-br from-[#ff9457] via-[#ff7e47] to-[#f05623] p-4 text-white shadow-lg shadow-orange-500/30">
+              <p className="text-xs font-bold tracking-wide uppercase opacity-90">
+                Step by step
+              </p>
+              <p className="mt-1 text-sm font-bold leading-snug">
+                Clash-free rescue in seconds
+              </p>
+              <p className="mt-1 text-[11px] leading-relaxed text-white/90">
+                Report disruption → Review options → Apply &amp; notify students.
+              </p>
+            </div>
+          </Tilt3D>
         </div>
 
         <div className="hidden border-t border-slate-100 p-4 dark:border-slate-800 lg:block">
@@ -218,7 +221,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={reset}
-              className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600"
+              className="btn-3d inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset

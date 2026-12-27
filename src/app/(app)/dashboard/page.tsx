@@ -18,6 +18,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useClassRescue } from "@/components/ClassRescueContext";
+import { Tilt3D } from "@/components/Tilt3D";
 import {
   INITIAL_TIMETABLE,
   KNOWN_ROOMS,
@@ -121,76 +122,84 @@ export default function DashboardPage() {
 
   return (
     <>
-      {/* KPI Cards: Total Classes, Affected, Fixed, Not Fixed */}
-      <section className="grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
-        <div className="rounded-3xl border border-white/80 bg-white/95 p-5 shadow-lg shadow-indigo-950/6 dark:border-slate-800 dark:bg-slate-900/95">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400">
-              Total Classes
-            </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#eaf3ff] text-[#2563eb] dark:bg-sky-950 dark:text-sky-300">
-              <CalendarDays className="h-4 w-4" />
-            </span>
+      {/* KPI Cards: 3D Tilting Tiles */}
+      <section className="scene-3d grid grid-cols-2 gap-3.5 sm:gap-4 xl:grid-cols-4">
+        <Tilt3D maxTilt={9} className="rounded-3xl">
+          <div className="card-3d rounded-3xl border border-white/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/95">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400">
+                Total Classes
+              </span>
+              <span className="icon-3d flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#3da5f5] to-[#2563eb] text-white">
+                <CalendarDays className="h-4 w-4" />
+              </span>
+            </div>
+            <p className="mt-2.5 text-2xl font-bold text-slate-900 dark:text-white">
+              {timetable.length}
+            </p>
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+              {timetable.filter((t) => t.isLab).length} lab ·{" "}
+              {timetable.filter((t) => !t.isLab).length} theory
+            </p>
           </div>
-          <p className="mt-2.5 text-2xl font-bold text-slate-900 dark:text-white">
-            {timetable.length}
-          </p>
-          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-            {timetable.filter((t) => t.isLab).length} lab ·{" "}
-            {timetable.filter((t) => !t.isLab).length} theory
-          </p>
-        </div>
+        </Tilt3D>
 
-        <div className="rounded-3xl border border-white/80 bg-white/95 p-5 shadow-lg shadow-indigo-950/6 dark:border-slate-800 dark:bg-slate-900/95">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400">
-              Affected
-            </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#fff2eb] text-[#e05d2c] dark:bg-orange-950 dark:text-orange-300">
-              <AlertTriangle className="h-4 w-4" />
-            </span>
+        <Tilt3D maxTilt={9} className="rounded-3xl">
+          <div className="card-3d rounded-3xl border border-white/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/95">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400">
+                Affected
+              </span>
+              <span className="icon-3d flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#ff9457] to-[#ea580c] text-white">
+                <AlertTriangle className="h-4 w-4" />
+              </span>
+            </div>
+            <p className="mt-2.5 text-2xl font-bold text-[#e05d2c] dark:text-orange-400">
+              {affectedCount}
+            </p>
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+              {disruptions.length} disruption{disruptions.length === 1 ? "" : "s"} logged
+            </p>
           </div>
-          <p className="mt-2.5 text-2xl font-bold text-[#e05d2c] dark:text-orange-400">
-            {affectedCount}
-          </p>
-          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-            {disruptions.length} disruption{disruptions.length === 1 ? "" : "s"} logged
-          </p>
-        </div>
+        </Tilt3D>
 
-        <div className="rounded-3xl border border-white/80 bg-white/95 p-5 shadow-lg shadow-indigo-950/6 dark:border-slate-800 dark:bg-slate-900/95">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400">
-              Fixed
-            </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#ecfdf3] text-[#16a34a] dark:bg-emerald-950 dark:text-emerald-300">
-              <CheckCircle2 className="h-4 w-4" />
-            </span>
+        <Tilt3D maxTilt={9} className="rounded-3xl">
+          <div className="card-3d rounded-3xl border border-white/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/95">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400">
+                Fixed
+              </span>
+              <span className="icon-3d flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#34d399] to-[#059669] text-white">
+                <CheckCircle2 className="h-4 w-4" />
+              </span>
+            </div>
+            <p className="mt-2.5 text-2xl font-bold text-[#16a34a] dark:text-emerald-400">
+              {fixedCount}
+            </p>
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+              {activeClashCount === 0 ? "0 clashes verified" : `${activeClashCount} clash`}
+            </p>
           </div>
-          <p className="mt-2.5 text-2xl font-bold text-[#16a34a] dark:text-emerald-400">
-            {fixedCount}
-          </p>
-          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-            {activeClashCount === 0 ? "0 clashes verified" : `${activeClashCount} clash`}
-          </p>
-        </div>
+        </Tilt3D>
 
-        <div className="rounded-3xl border border-white/80 bg-white/95 p-5 shadow-lg shadow-indigo-950/6 dark:border-slate-800 dark:bg-slate-900/95">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400">
-              Not Fixed
-            </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-50 text-rose-600 dark:bg-rose-950 dark:text-rose-300">
-              <XCircle className="h-4 w-4" />
-            </span>
+        <Tilt3D maxTilt={9} className="rounded-3xl">
+          <div className="card-3d rounded-3xl border border-white/80 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/95">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400">
+                Not Fixed
+              </span>
+              <span className="icon-3d flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#fb7185] to-[#e11d48] text-white">
+                <XCircle className="h-4 w-4" />
+              </span>
+            </div>
+            <p className="mt-2.5 text-2xl font-bold text-rose-600 dark:text-rose-400">
+              {notFixedCount}
+            </p>
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+              No invented resources
+            </p>
           </div>
-          <p className="mt-2.5 text-2xl font-bold text-rose-600 dark:text-rose-400">
-            {notFixedCount}
-          </p>
-          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-            No invented resources
-          </p>
-        </div>
+        </Tilt3D>
       </section>
 
       {/* Free Resource Panel */}

@@ -16,6 +16,7 @@ import {
   CollegeBadgeStrip,
   FloatingCollegeStickers,
 } from "@/components/CollegeStickers";
+import { Tilt3D } from "@/components/Tilt3D";
 
 const DEMO_ACCOUNTS_UI = [
   { username: "admin", password: "admin123", role: "Admin" },
@@ -80,7 +81,7 @@ export default function LoginPage() {
       <FloatingCollegeStickers />
       <div className="relative z-10 w-full max-w-md">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3.5 flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-[#3da5f5] to-[#2563eb] text-white shadow-xl shadow-sky-500/30">
+          <div className="icon-3d animate-float-3d-slow mx-auto mb-3.5 flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-[#3da5f5] to-[#2563eb] text-white">
             <GraduationCap className="h-8 w-8" />
           </div>
           <h1 className="text-3xl font-bold tracking-tight text-slate-900">
@@ -94,7 +95,8 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-white/85 bg-white/95 p-7 shadow-2xl shadow-indigo-950/12 backdrop-blur-xl">
+        <Tilt3D maxTilt={4} className="rounded-3xl">
+          <div className="card-3d rounded-3xl border border-white/85 bg-white/95 p-7 backdrop-blur-xl">
           {/* Sign In / Sign Up Tabs */}
           <div className="mb-5 grid grid-cols-2 gap-1 rounded-2xl bg-slate-100 p-1">
             <button
@@ -258,7 +260,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 transition hover:bg-slate-800 disabled:opacity-60"
+              className="btn-3d flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60"
             >
               {loading
                 ? mode === "login"
@@ -270,7 +272,8 @@ export default function LoginPage() {
               {!loading && <ArrowRight className="h-4 w-4" />}
             </button>
           </form>
-        </div>
+          </div>
+        </Tilt3D>
 
         <p className="mt-5 text-center text-xs font-medium text-slate-600">
           AI extracts JSON only · All conflict checks run in deterministic code
